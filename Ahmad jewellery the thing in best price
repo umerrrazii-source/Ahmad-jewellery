@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmad Jewelry's - Premium Artificial Jewelry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8d7da" width="1200" height="600"/><circle fill="%23ffd700" cx="200" cy="150" r="80"/><circle fill="%23ff6b9d" cx="800" cy="200" r="60"/><circle fill="%23d4af37" cx="1000" cy="400" r="70"/><path fill="%23e9ecef" d="M300 450 Q400 500 500 450 Q600 400 700 450"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b9d, #ffd700);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #d4af37;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Features */
+        .features {
+            background: white;
+            margin: 5rem 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(45deg, #ff6b9d, #ffd700);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">✨ Ahmad Jewelry's ✨</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content fade-in">
+            <h1>Ahmad Jewelry's</h1>
+            <p>Premium Artificial Jewelry | Affordable Luxury | Timeless Elegance</p>
+            <a href="#products" class="cta-button">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container">
+        <h2 class="fade-in">Our Collection</h2>
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">💍</div>
+                <h3>Bridal Sets</h3>
+                <div class="price">₹999</div>
+                <p>Perfect for your special day. Stunning designs that shine bright!</p>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image">👑</div>
+                <h3>Crown Collection</h3>
+                <div class="price">₹799</div>
+                <p>Royal elegance for everyday wear. Feel like royalty!</p>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image">📿</div>
+                <h3>Necklace Sets</h3>
+                <div class="price">₹1,299</div>
+                <p>Complete sets with matching earrings. Perfect gift!</p>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image">🧲</div>
+                <h3>Bangles</h3>
+                <div class="price">₹599</div>
+                <p>Traditional & modern designs. Comfortable for all-day wear.</p>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image">💃</div>
+                <h3>Dance Jewelry</h3>
+                <div class="price">₹899</div>
+                <p>Perfect for celebrations and performances!</p>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-image">⭐</div>
+                <h3>Daily Wear</h3>
+                <div class="price">₹399</div>
+                <p>Simple, elegant pieces for everyday glamour.</p>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="features container">
+        <h2>Why Choose Ahmad Jewelry's?</h2>
+        <div class="features-grid">
+            <div class="fade-in">
+                <div class="feature-icon">💎</div>
+                <h3>Premium Quality</h3>
+                <p>High-quality artificial jewelry that looks real and lasts long.</p>
+            </div>
+            <div class="fade-in">
+                <div class="feature-icon">⚡</div>
+                <h3>Nickel-Free</h3>
+                <p>Safe for sensitive skin. Hypoallergenic materials.</p>
+            </div>
+            <div class="fade-in">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Shipping</h3>
+                <p>Free delivery across India on all orders.</p>
+            </div>
+            <div class="fade-in">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Affordable luxury without compromising quality.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact container">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <div>
+                <h3>📍 Location</h3>
+                <p>Shop No. 12, Main Market<br>Delhi, India - 110001</p>
+            </div>
+            <div>
+                <h3>📞 Phone</h3>
+                <p>+91 98765 43210<br>+91 98765 43211</p>
+            </div>
+            <div>
+                <h3>✉️ Email</h3>
+                <p>info@ahmadjewelry.com<br>sales@ahmadjewelry.com</p>
+            </div>
+            <div>
+                <h3>⏰ Hours</h3>
+                <p>Mon-Sat: 10AM - 9PM<br>Sunday: 11AM - 8PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Ahmad Jewelry's. All rights reserved. | Made with ❤️ for jewelry lovers</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add to cart functionality (demo)
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Added to cart! 🎉 (Demo - Full e-commerce coming soon)');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
